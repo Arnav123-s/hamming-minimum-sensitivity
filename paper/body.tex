@@ -1,0 +1,500 @@
+\begin{abstract}
+If every coordinate matters, how many neighbors of a different color
+must some word have? For words of length \(n\) over \(q\) symbols,
+I prove that the minimum is within an additive constant of
+\(\frac{q-1}{2}\log_q n\) for each fixed alphabet. The lower bound allows
+any number of colors. The upper bound uses just two and works in every
+positive dimension. For the lower bound I fix one pair of symbols per
+coordinate and count the masks that can select an edge bearing that pair.
+A prefix condition lets me assign each selected edge to a different endpoint.
+For the construction I group the address symbols into four rows. Four
+modular sums determine when to read a data symbol. A table with sixteen
+entries limits the number of sensitive rows to two, even when a single
+change redirects the address. In the binary case the maximum number of
+essential variables at sensitivity at most \(s\) is of order \(4^s\).
+\end{abstract}
+
+\begin{paperterms}
+Boolean functions, Hamming graphs, sensitivity, essential variables
+\end{paperterms}
+
+\section{The question and the bounds}
+An address can make many data symbols matter. The difficulty is what
+happens when the address itself changes. A single input may then have
+many neighbors with a different output. I ask how small the worst such
+count can be if no coordinate can be discarded.
+
+Fix an integer \(q\ge 2\), set \(d=q-1\), and write
+\(\alphabet=\{0,\ldots,q-1\}\). The vertices of \(H(n,q)\) are all
+words in \(X=\alphabet^n\). Two are adjacent when they differ in exactly
+one position. Write \(x[i:a]\) for replacement of symbol \(x_i\) by \(a\).
+A coloring is a map \(f\) from \(X\) onto a finite set of colors.
+Coordinate \(i\) is \emph{essential} if \(f(x[i:a])\ne f(x)\) for
+some \(x,a\). Call \(f\) essential when every coordinate is essential.
+Define
+\begin{equation}\label{eq:model}
+\begin{aligned}
+ C_j(x)&=\{a\in\alphabet:f(x[j:a])\ne f(x)\},\\
+ D_f(x)&=\sum_j |C_j(x)|,\qquad s(f)=\max_{x\in X}D_f(x).
+\end{aligned}
+\end{equation}
+Each changed neighbor occurs once. For instance, on a ternary line
+colored by the test for zero, the word \(0\) has two differently
+colored neighbors. They count separately even though both receive
+the same color. For \(n\ge1\), let \(s_q(n)\) be the minimum of
+\(s(f)\) over essential colorings.
+
+\begin{theorem}\label{thm:main}
+For every integer \(q\ge 2\) the following three statements hold.
+
+\emph{Universal bound.} For \(n\ge0\), every essential map on \(X\)
+into any set of colors satisfies
+\begin{equation}\label{eq:universal}
+ n^{q-1}\le q^{2s(f)+(q-2)}.
+\end{equation}
+
+\emph{Construction.} Let \(k\ge0\) and \(1\le m\le q^{4k}\) be integers.
+In dimension \(n=4(k+1)+m\), there exists an essential map onto
+\(\{0,1\}\) with
+\begin{equation}\label{eq:lift}
+ s(f)\le(q-1)(2k+3).
+\end{equation}
+
+\emph{All dimensions.} For \(n\ge1\), there exists an essential map
+onto \(\{0,1\}\) satisfying
+\begin{equation}\label{eq:attainable}
+ q^{2s(f)}\le (nq^{10})^{q-1}.
+\end{equation}
+\end{theorem}
+
+Taking logarithms in \eqref{eq:universal} and \eqref{eq:attainable}
+gives, for every \(n\ge1\),
+\begin{equation}\label{eq:interval}
+ \frac{d\log_q n-(q-2)}2\le s_q(n)
+ \le \frac d2(\log_q n+10).
+\end{equation}
+The same interval holds if the minimum is restricted to two colors.
+No regularity of the color classes is required.
+
+\subsection{Relation to previous bounds}
+Simon~\cite{simon} and Wegener~\cite[Th.~2]{wegener} established the
+binary asymptotic. In the general alphabet case Krotov
+\cite[Sec.~3, Th.~3]{krotov} bounded the difference
+\(s_q(n)-\frac d2\log_q n\) between
+\(-\frac d2\log_q\log_q n-O_q(1)\) and
+\(\frac d4\log_q\log_q n+O_q(1)\).
+I use the same count of differently colored neighbors as in that
+theorem. Inequality~\eqref{eq:interval} bounds both errors independently
+of \(n\). The constants still depend on \(q\).
+
+For binary inputs, Wellens~\cite[Conj.~3.17]{wellens} considered a
+bound on the number of relevant variables and a stronger weighted
+inequality. My earlier binary proof~\cite{binary} already gives
+\(n\le 4^{s(f)}\) for essential maps. The assignment of edges to
+endpoints below builds on that proof. The issue for \(q>2\) is
+that agreement of two colors on a line says nothing about the
+remaining symbols. I retain Krotov's fixed pair of symbols per
+coordinate and his count of at least \(q\) changes along that
+direction~\cite[p.~12]{krotov}. The prefix assignment below lets
+me count masks instead of averaging over sensitive coordinates.
+
+The reverse direction asks how many coordinates one can actually use.
+Wegener's monotone address construction has order
+\(4^s/\sqrt{s}\) at sensitivity \(s\)
+\cite[Sec.~5]{wellens}. Pr\=usis and Vihrovs
+\cite[Ths.~7 and~9]{pv} studied the two one-sided sensitivities
+and constructed Boolean functions with prescribed leading proportions
+of \(\log_2 n\) in arbitrarily large dimensions. Here the four rows give a constant fraction of
+\(4^s\) coordinates for every sufficiently large binary budget.
+The construction does not impose monotonicity.
+
+I give the construction first. Its cost can be checked by hand on
+four flags. The converse then explains why its exponential rate
+cannot be improved.
+
+\section{Four rows and one data entry}
+\label{sec:construction}
+Put \(4(k+1)\) control symbols in four rows, numbered \(0,1,2,3\).
+Each row has one balancing position followed by \(k\) address
+positions. The remaining \(m\) symbols are data. Reading the address
+positions in row order gives \(A\in\alphabet^{4k}\).
+Choose any surjection
+\(\delta:\alphabet^{4k}\to\{0,\ldots,m-1\}\).
+For example, read \(A\) as a base-\(q\) integer, most significant
+digit first, and send any value at least \(m\) to zero.
+The empty string represents zero.
+
+Use addition modulo \(q\). Let \(p_j\) indicate that the sum in row
+\(j\) is nonzero. Let \(v\) indicate that the data symbol at index
+\(\delta(A)\) is zero. The function returns \(G(r,v)\), where
+\begin{equation}\label{eq:address}
+ r=p_0+2p_1+4p_2+8p_3 .
+\end{equation}
+Only entry \(r=0\) reads \(v\).
+An index \(j\) is \emph{risky} at \((r,v)\) if toggling bit \(j\)
+of \(r\) can change the answer for \emph{some} new data bit
+\(w\in\{0,1\}\). Write \(R(r,v)\) for the set of these indices.
+The last row in each half of Table~\ref{tab:gate} gives its size.
+
+\begin{table}[htbp]
+\centering
+\caption{The four flags and the number of risky rows}
+\label{tab:gate}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(r\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\(G(r,v)\) & \(v\) & 0 & 0 & 0 & 1 & 0 & 1 & 0\\
+\(|R(r,v)|\) & 2 & 2 & 2 & 0 & 2 & 2 & 2 & 1\\
+\midrule
+\(r\) & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\(G(r,v)\) & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0\\
+\(|R(r,v)|\) & 2 & 2 & 2 & 1 & 0 & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is how to read the table. At zero the four adjacent outputs are
+\(0,0,1,1\), so either value of \(v\) gives exactly two risky indices.
+At \(r=1\) the adjacent indices are \(0,3,5,9\). Entry zero could
+return one. Entry nine always does. The other two return zero,
+just as entry one does. The same comparison in each column gives
+\begin{equation}\label{eq:risk}
+ |R(r,v)|\le 2\quad\text{for all }r,v.
+\end{equation}
+
+\subsection{Why changing the address is safe}
+Changing a control symbol affects at most one flag. If the flags
+remain fixed and \(r\ne0\), the output is fixed, no matter where
+the address now points. If \(r=0\), replacing a control symbol by a
+different symbol always changes the flag in its row. This uses
+cancellation in the cyclic group and works for composite \(q\).
+
+Thus every sensitive control position lies in one of at most two
+risky rows. A change in the data cannot alter the selected index,
+so at most one data position can be sensitive. Each position
+offers at most \(d\) distinct changes. Hence
+\[
+ D_f(x)\le d\bigl(2(k+1)+1\bigr)=d(2k+3).
+\]
+
+Every address can be used with all flags zero. In each row take the
+balancing symbol to be the negative of the sum of the address
+symbols in that row. Since \(\delta\) is onto, any specified data
+position can now be read. Replacing its zero by a one changes the
+output and also witnesses both colors.
+
+For any specified control position, start again with all flags zero.
+A change there leads to the fixed entry \(2^j\) for its row \(j\).
+Choose the original data bit opposite to that entry. The resulting
+edge proves essentiality, regardless of whether the address changed.
+This proves \eqref{eq:lift}.
+
+\subsection{An example}
+For a ternary example take \(k=1\) and \(m=2\).
+The first three rows are \((0,0)\) and the last is \((2,1)\).
+All sums are zero modulo three. With data \((1,0)\), address
+\(0001\) reads the second datum, so the answer
+is one. Replacing the first symbol of row zero by \(1\) takes us to
+entry \(1\), which returns zero. Replacing the address symbol of
+that row by \(1\) also takes us to entry \(1\), this time with a
+different decoded index. The two neighbors count separately.
+
+\subsection{Filling the gaps in dimension}
+For \(n\ge9\) choose the least \(k\ge1\) with
+\(n\le4(k+1)+q^{4k}\). Then
+\begin{equation}\label{eq:round}
+ 4(k+1)<n,\qquad q^{4k}\le nq^4 .
+\end{equation}
+For \(k=1\) both claims follow from \(n\ge9\). For \(k>1\),
+minimality gives \(n>4k+q^{4(k-1)}\) and the power is at least
+\(16\). This proves both claims. Now \(m=n-4(k+1)\) is admissible.
+Applying \eqref{eq:lift} yields
+\[
+ q^{2s(f)}\le (q^{4k}q^6)^d\le(nq^{10})^d .
+\]
+
+For \(1\le n\le8\) output one exactly when more than
+\(\lfloor n/2\rfloor\) symbols are zero. Any chosen coordinate can
+cross the threshold by supplying the next zero. Only two
+layers can have sensitive positions. At exactly \(\lfloor n/2\rfloor\)
+zeros, only nonzero positions can matter. One layer above, only zero
+positions can matter. Each list has size at most five. Thus
+\(s(f)\le 5d\), which proves \eqref{eq:attainable} also in this range.
+
+\section{Counting masks at both ends of an edge}
+\label{sec:converse}
+For the rest of the proof \(f\) is any essential map. Write \(N=q^n\)
+and \(s=s(f)\). The case \(n=0\) of \eqref{eq:universal} is immediate.
+Suppose \(n\ge1\). I will assign to each coordinate \(i\) a count
+\(M_i\) of pairs consisting of an edge and a mask. Two estimates
+will suffice,
+\begin{equation}\label{eq:budget}
+ N^{2d}\le M_i^d q^{2s+q-2},\qquad
+ \sum_i M_i\le N^2 .
+\end{equation}
+Indeed, choose \(i\) minimizing \(M_i\). Then \(nM_i\le N^2\).
+Multiply the first inequality by \(n^d\) and cancel \(N^{2d}>0\)
+to obtain \eqref{eq:universal}.
+
+\subsection{Which edges a mask selects}
+For every coordinate \(i\), choose two symbols \(L_i,R_i\) that occur
+on some edge changing color in direction \(i\). Keep them fixed
+throughout the proof. Call \(x\) a root of label \(i\) if
+\(x_i=L_i\) and \(y=x[i:R_i]\) has a different color. Write \(U_i\)
+for the nonempty set of such roots. A root determines its entire
+edge \(xy\).
+
+Order the coordinates from \(0\) to \(n-1\). For \(x\in U_i\), let
+\begin{equation}\label{eq:branches}
+\begin{aligned}
+ B_j&=\{z_j:z\in U_i,\ z_{<j}=x_{<j}\},\\
+ H_j&=C_j(x)\cup C_j(y).
+\end{aligned}
+\end{equation}
+Here \(z_{<j}\) denotes the prefix strictly before \(j\). Thus
+\(B_j\) records every next symbol possible among the roots
+extending that prefix. The later symbols are free to change.
+
+A mask \(T\in X\) is active at \(j\) when \(T_j=L_j\).
+It selects \(xy\) with label \(i\) by the following rule.
+It must be active at \(i\). At \(j\ne i\) it must be inactive if
+\(B_j\cap H_j\ne\varnothing\). There are no further restrictions.
+Write \(t_j\) for the number of allowed values of \(T_j\).
+It is one at \(i\), and either \(q\) or \(q-1\) elsewhere.
+The total count for this label is
+\begin{equation}\label{eq:mass}
+ W(x)=\prod_j t_j,\qquad M_i=\sum_{x\in U_i}W(x).
+\end{equation}
+
+For example, take the equality test on two ternary symbols and
+let both fixed pairs be \((0,1)\). For label zero, the roots are
+\(00\) and \(01\). At root \(00\) the edge goes to \(10\).
+Here \(B_1=\{0,1\}\) and \(H_1=\{1,2\}\).
+Symbol \(1\) is a conflict, so the only selecting masks are
+\(01\) and \(02\). At root \(01\), we have \(H_1=\{0,2\}\).
+Now the conflict is symbol \(0\), giving the same two masks.
+Thus \(M_0=4\) counts two edges twice each.
+
+Why use a prefix? If a sensitive change in an active position
+rules out a root, the same rule rules out every continuation of
+that prefix. In Section~\ref{sec:owners} we need a second change
+farther along the word. Excluding just the first changed word would
+leave the second one uncontrolled.
+
+\subsection{The cost of a label}
+Let \(b_j=|B_j|\). Count changes at the two endpoints separately,
+even when the same replacement changes both. Put
+\[
+ h_j=|C_j(x)|+|C_j(y)|+(q-2)\Ind_{\{j=i\}} .
+\]
+The extra \(q-2\) occurs just once per edge.
+
+\begin{lemma}\label{lem:slot}
+For each root and each position \(j\),
+\begin{equation}\label{eq:slot}
+ b_j+t_j+h_j\ge 2q,\qquad
+ q^{2d}\le (b_jt_j)^d q^{h_j}.
+\end{equation}
+\end{lemma}
+
+\startproof
+At \(j=i\), the branch and mask each have one choice.
+Every replacement makes the two words identical after it is applied
+to both. Since their original colors differed, at least one must
+change. Hence \(h_i\ge q+(q-2)\).
+
+At \(j\ne i\), any symbol outside \(H_j\) preserves both colors.
+Replacing position \(j\) by it in \(x\) therefore gives another
+root with the same preceding prefix. Thus \(B_j\cup H_j=\alphabet\).
+If the two sets are disjoint, \(b_j+h_j\ge q\) and \(t_j=q\).
+If they overlap, \(b_j+h_j\ge q+1\) and \(t_j=q-1\).
+This proves the first inequality.
+
+For integers \(1\le b\le q\) we have
+\begin{equation}\label{eq:digit}
+ q^{b-1}\le b^{q-1}.
+\end{equation}
+Here is an integer proof. For \(0\le u\le a\), induction gives
+\((a+1)^u(a+1-u)\le a^u(a+1)\).
+The step follows from
+\((a+1)(a-u)\le a(a+1-u)\).
+Take \(u=b-1\) and \(a\ge b\). Since
+\(a+1\le b(a+1-u)\), cancellation gives
+\((a+1)^{b-1}\le b\,a^{b-1}\).
+Starting with equality at \(a=b\) proves \eqref{eq:digit}
+by induction on the upper endpoint.
+Apply it to \(b_j\) and \(t_j\), both between one and \(q\).
+The sum of the two exponents on the left, increased by \(h_j\),
+is at least \(2q-2=2d\).
+\closeproof
+
+\begin{lemma}\label{lem:prefix}
+There is a root \(x\in U_i\) with
+\begin{equation}\label{eq:prefix}
+ W(x)\prod_j b_j\le M_i .
+\end{equation}
+\end{lemma}
+
+\startproof
+Build the prefix tree of \(U_i\) and give a node the sum of
+\(W\) over its descendant leaves. At every step choose a nonempty
+child of least mass. If the node has \(b\) children, then \(b\)
+times the chosen mass is at most the parent's mass. Along the
+resulting path the child counts are exactly the \(b_j\) of its
+terminal word \(x\). Multiply the inequalities down the path.
+\closeproof
+
+At this root, \(\sum_j h_j=D_f(x)+D_f(y)+q-2\le 2s+q-2\).
+Multiplying \eqref{eq:slot} over the positions and using
+\eqref{eq:prefix} gives the first inequality in \eqref{eq:budget}.
+
+\section{Assigning selected edges to distinct endpoints}
+\label{sec:owners}
+Fix a mask. A label is incident at a word if a selected edge of that
+label ends there. Say that label \(i\) is \emph{flat at \(z\)} if
+\[
+ f(z[i:L_i])=f(z[i:R_i]).
+\]
+This compares exactly the two fixed symbols. For \(q>2\) it need
+not make the whole line monochromatic.
+
+\begin{lemma}[Prefix exclusion]\label{lem:exclude}
+Suppose label \(i\) is incident at \(u\). Let \(j\ne i\) be active
+and let \(a\in C_j(u)\). Then \(i\) is flat at every \(z\) satisfying
+\begin{equation}\label{eq:exclude}
+ z_j=a,\quad z_\ell=u_\ell
+ \quad\text{for all }\ell<j\text{ with }\ell\ne i.
+\end{equation}
+\end{lemma}
+
+\startproof
+The root of the incident edge is \(u[i:L_i]\), whichever end \(u\)
+is. If \(i\) were not flat at \(z\), the word \(z[i:L_i]\)
+would be a root agreeing with it before \(j\). Thus \(a\) would
+belong to \(B_j\). It already belongs to \(H_j\) because it
+changes the color at \(u\). This contradicts activation at \(j\).
+\closeproof
+
+\begin{lemma}[Endpoint assignment]\label{lem:owner}
+Every selected edge has an endpoint at which its label is the
+largest incident label.
+\end{lemma}
+
+\startproof
+Let the selected \(i\)-edge be \(xy\), with \(x\) its root. Suppose
+that \(j>i\) is incident at \(x\) and \(k>i\) at \(y\). Every
+incident label is active. Apply Lemma~\ref{lem:exclude} to the
+\(j\)-edge at \(x\), using the change from \(x\) to \(y\) in
+position \(i\). Thus \(j\) is flat throughout the class of words
+agreeing with \(y\) through position \(i\). Likewise \(k\) is
+flat throughout the prefix class of \(x\) through \(i\).
+In particular \(j\ne k\), since an incident label cannot be flat.
+
+Write \(J\) for the replacement in direction \(j\) taking \(x\)
+to the other end of its selected \(j\)-edge. Write \(K\) for
+the corresponding replacement at \(y\) in direction \(k\).
+Both replacements use the other symbol of the respective fixed pair.
+They commute. The two prefix conclusions imply
+\[
+ f(Jy)=f(y),\qquad f(Kx)=f(x).
+\]
+Apply Lemma~\ref{lem:exclude} now to the central \(i\)-edge, first
+using the change \(J\) at \(x\), then \(K\) at \(y\). The \(i\)-pair
+is flat after either single change. Consequently
+\(f(Jx)=f(y)\) and \(f(Ky)=f(x)\).
+
+The change \(J\) remains inside the \(i\)-prefix class of \(x\),
+where \(k\) is flat. Similarly \(Ky\) is in the class where \(j\)
+is flat. Neither change alters the other changed position, so
+\begin{equation}\label{eq:swap}
+\begin{aligned}
+ f(KJx)&=f(Jx)=f(y),\\
+ f(JKy)&=f(Ky)=f(x).
+\end{aligned}
+\end{equation}
+The original colors have exchanged ends. But the earlier of \(j,k\)
+still forces flatness of the \(i\)-pair after both changes.
+If \(j<k\), use the change \(J\) at \(x\) in
+Lemma~\ref{lem:exclude}. The later change \(K\) preserves everything
+required by \eqref{eq:exclude}. If \(k<j\), use \(K\) at \(y\).
+This contradicts \eqref{eq:swap}, as \(f(x)\ne f(y)\).
+\closeproof
+
+Assign each selected edge to one endpoint supplied by
+Lemma~\ref{lem:owner}. Two edges assigned to the same word would
+have the same largest label \(i\), and replacing position \(i\) by
+\(L_i\) recovers the same root for both. Hence the assignment is
+injective. There are \(N\) words and \(N\) masks. Summing over
+masks gives the second inequality in \eqref{eq:budget}. This
+completes the proof of Theorem~\ref{thm:main}.
+
+\section{Consequences and scope}
+\subsection{A binary sensitivity budget}
+Let \(B(s)\) be the largest number of essential inputs of a Boolean
+function on a binary cube with sensitivity at most the integer \(s\).
+Deleting unused coordinates leaves sensitivity unchanged. For
+\(s\ge5\), put \(k=\lfloor(s-3)/2\rfloor\) and take \(m=2^{4k}\).
+Then \(2k+3\le s\) and \(4k\ge2s-8\).
+By \eqref{eq:lift} and \eqref{eq:universal},
+\begin{equation}\label{eq:binary}
+ 4^s/256\le B(s)\le 4^s .
+\end{equation}
+No best multiplicative constant is claimed. The argument does not
+determine the minimum under monotonicity or prescribed counts of
+each color among the neighbors of every vertex.
+
+\subsection{What the hypotheses exclude}
+On two ternary positions the test \(x_0=x_1\) has four changes at
+\((0,0)\) and two at \((0,1)\). Both positions are essential.
+By contrast a constant map on two binary positions has sensitivity
+zero. Keeping both positions would give the false bound \(2\le1\)
+in \eqref{eq:universal}.
+
+Totality matters as well. On five binary positions indexed modulo
+five, keep only the ten words obtained as follows. In word \(x(i,b)\)
+put \(b\) in position \(i\), ones in positions \(i+2,i+3\), and
+zeros elsewhere. Color it \(b\). The five supports of size two
+are different, as are the five supports of size three. In each
+support of size three the only cyclically consecutive pair is
+\(\{i+2,i+3\}\). Hence each word has just one differently colored
+neighbor in this domain, while every direction occurs. The putative
+bound \(5\le4\) fails.
+
+With a single symbol no positive-dimensional map is essential.
+In dimension zero there is only one word, so a map onto two colors
+is impossible. At \(m=0\) the decoder itself has no possible value.
+This last observation concerns the construction alone. Removing
+the upper limit on \(m\), however, would make the conclusion false.
+Taking \(q=2,k=0,m=61\) would give sensitivity at most three in
+dimension \(65\), contrary to \eqref{eq:universal}.
+
+\subsection{Formal statement and reproducibility}
+The accompanying Lean~4 development proves the three integer
+claims of Theorem~\ref{thm:main}. It models words as functions between
+finite types. For the universal bound, equality on the output type
+is decidable. Any coloring in the stated model can use numbered
+colors. Conversely one can restrict a map to its finite image
+without changing a single comparison. The formal proof identifies
+the replacement count with the cardinality of the set of differently
+colored neighbors.
+
+The proof map links the statements and intermediate steps to their
+source declarations. The logarithmic interval and the binary
+budget calculation are elementary consequences given here.
+The Python example chooses one specific order of the coordinates
+and a base-\(q\) decoder. The proof allows every surjective decoder
+and a relabeling of positions. The accompanying checks test the
+example independently. They do not certify the Python interpreter.
+
+\section*{Acknowledgment}
+I used OpenAI Codex throughout this work to search and compare
+the literature, explore constructions, develop the mathematical
+arguments, write the Lean proofs and verification software, run
+checks, and draft and revise the manuscript. I am responsible for
+the claims, proofs, citations, and final text.
+No external funding supported this work. I have no conflicts of interest
+to declare.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}

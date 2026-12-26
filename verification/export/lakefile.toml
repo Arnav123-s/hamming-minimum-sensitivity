@@ -1,0 +1,11 @@
+name = "proof_export"
+
+[[lean_exe]]
+name = "emitproof"
+root = "Main"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "readproof"
+root = "KernelDiff"
+supportInterpreter = true

@@ -1,0 +1,13 @@
+Minimum Sensitivity on Hamming Graphs with All Coordinates Essential
+Copyright 2026 Arnav Sinha
+
+This work is licensed under the Apache License, Version 2.0.
+It includes a modified exporter adapted from the Lean project
+leanprover/lean4export, Export.lean, revision
+5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe, under Apache-2.0.
+The adaptation for Lean 4.19 and the module selection are described
+in verification/export/Main.lean. The verification tooling also
+builds on the author's binary sensitivity proof distribution.
+
+Lean, Mathlib, Nanoda, Tectonic, their dependencies and the cited
+papers are external resources. Their respective licenses apply.
